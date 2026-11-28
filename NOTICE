@@ -1,0 +1,30 @@
+Copyright (C) 2026 BreadboardBrothers and the copyright holders named in the
+files this product reuses
+
+Unless a file says otherwise, the files in this repository are licensed
+under the Apache License, Version 2.0 (the "License"); you may not use them
+except in compliance with the License. The full text is in the file LICENSE.
+
+This product is an unofficial thin wrapper around:
+
+  - android_device_samsung_gts6l (lunar-seal / gts6l-unofficial-lineage,
+    and the BreadboardBrothers fork), which builds the audio modules, the
+    init script, the overlay, the SELinux and the VINTF this product
+    installs
+  - android_device_samsung_sm8150-common, same authors
+
+Those trees follow official LineageOS device trees and name them in their
+own NOTICE files. Stock configuration they ship (init, VINTF entries, audio
+effects, input idc) remains the property of Samsung, Qualcomm and The Linux
+Foundation, as stated there.
+
+vendor.prop in this repository is a copy of the gts6l one. The values are
+from the T865XXU6DXE1 vendor image. The SM-T860 uses the same panel,
+fingerprint sensor and audio hardware; the file has not been diffed against
+a T860 vendor build.prop.
+
+proprietary-files.txt names files from the T865 vendor image, with the radio
+entries removed. It is a starting list for T860XXS5DWH1, not a claim that
+every file exists there or that the extract was run.
+
+No Samsung firmware is redistributed here.

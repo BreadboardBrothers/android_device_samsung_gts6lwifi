@@ -1,0 +1,10 @@
+//
+// SPDX-FileCopyrightText: 2026 BreadboardBrothers
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+    imports: [
+        "device/samsung/gts6l",
+    ],
+}
