@@ -8,19 +8,20 @@ DEVICE_PATH := device/samsung/gts6lwifi
 # Before BoardConfigCommon.mk, which adds the radio HAL manifest otherwise.
 TARGET_IS_WIFI-ONLY := true
 
-# Partition sizes copied from the SM-T865 PIT (gts6l BoardConfig.mk):
-# block count * 4096. Not compared with an SM-T860 PIT. Assumed equal
-# on the 128 GB Wi-Fi tablet. Check PIT before flashing if the
-# super or recovery flash is rejected.
+# Partition sizes from the SM-T860 itself (blockdev --getsize64), not the
+# SM-T865 PIT. boot, cache, dtbo and recovery match the T865. system does not:
+# T860 system is 6534725632 bytes, 104 MiB smaller. There is no super partition.
+# vendor (1379926016) and product (1048576000) are separate physical partitions
+# and are not used; dynamic partitions are retrofitted into system, as on gts6l.
 BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
 BOARD_CACHEIMAGE_PARTITION_SIZE := 419430400
 BOARD_DTBOIMG_PARTITION_SIZE := 10485760
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 82792448
 
-# Dynamic partitions in SYSTEM only (1622016 blocks on the T865)
-BOARD_SUPER_PARTITION_SIZE := 6643777536
+# Dynamic partitions in SYSTEM only
+BOARD_SUPER_PARTITION_SIZE := 6534725632
 # BOARD_SUPER_PARTITION_SIZE - 4 MiB overhead
-BOARD_SAMSUNG_DYNAMIC_PARTITIONS_SIZE := 6639583232
+BOARD_SAMSUNG_DYNAMIC_PARTITIONS_SIZE := 6530531328
 
 # Inherit from sm8150-common
 include device/samsung/sm8150-common/BoardConfigCommon.mk
